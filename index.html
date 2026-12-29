@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fill a fictional workshop form and inspect the confirmation. Run a passing example, then try too many seats to see exactly where the success check fails."
+    />
+    <title>Playwright automation demo for a local form and visible assertion | Wirebrain</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/playwright-automation/" />
+    <style>
+      body {
+        --accent: #a7bdff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      .actions {
+        margin: 14px 0;
+      }
+      .actions button {
+        background: var(--bg);
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      input[type="text"] {
+        font: 16px var(--mono);
+        width: 100%;
+        height: 43px;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        cursor: text;
+        padding: 6px 10px;
+        margin: 6px 0 12px;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      pre {
+        font-size: 14px;
+        border: 1px solid var(--line);
+        padding: 12px;
+        background: var(--bg);
+        border-radius: 7px;
+        color: var(--accent);
+      }
+      .math {
+        overflow-wrap: anywhere;
+      }
+      form {
+        margin: 0 0 20px;
+      }
+      #submit {
+        background: var(--accent);
+        color: var(--bg);
+        width: 100%;
+        margin-top: 9px;
+      }
+      .receipt {
+        border-left: 2px solid var(--accent);
+        padding: 10px 12px;
+        background: var(--bg);
+        margin-top: 8px;
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Playwright / Demo</span>
+      </header>
+      <h1>The click worked. <em>Did the form?</em></h1>
+      <p class="lead">
+        Fill a fictional workshop form and inspect the confirmation. Run a passing example, then try
+        too many seats to see exactly where the success check fails.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="row">
+          <button id="sample">Run sample</button><button id="overflow">Try 9 seats</button
+          ><button id="clear">Clear form</button>
+        </div>
+        <span class="tag">Offline form</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Workshop reservation</h2>
+          <form id="form" novalidate>
+            <label for="title">Workshop title</label
+            ><input
+              id="title"
+              type="text"
+              maxlength="40"
+              value="Paper lanterns"
+              autocomplete="off"
+            />
+            <div class="field">
+              <label for="seats">Seats · 1 to 6</label
+              ><input id="seats" type="number" step="1" min="1" max="6" value="3" />
+            </div>
+            <button id="submit" type="submit">Reserve seats</button>
+          </form>
+          <span class="tag">Visible confirmation</span>
+          <p class="receipt" id="receipt" data-testid="receipt">Waiting for the form.</p>
+        </article>
+        <article>
+          <h2>Local check</h2>
+          <div id="trace"></div>
+          <p class="math" id="expected"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline simulation uses a real HTML form with a local submit handler. It never makes a
+        reservation or contacts a service. The browser demo runs plain JavaScript. The README
+        includes a separate Playwright Test example.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20playwright-automation"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, text, matched) {
+        const block = document.createElement("div");
+        block.className = "step";
+        const title = document.createElement("strong");
+        title.textContent = label;
+        if (matched) title.style.color = "var(--accent)";
+        const detail = document.createElement("p");
+        detail.textContent = text;
+        block.append(title, detail);
+        get(parent).append(block);
+      }
+      function draw(submitted = false) {
+        const title = get("title").value.trim(),
+          seats = get("seats").valueAsNumber;
+        const expected = title + " · " + seats + (seats === 1 ? " seat" : " seats") + " reserved";
+        const observed = get("receipt").textContent;
+        const passed = submitted && verify(expected, observed);
+        get("trace").replaceChildren();
+        line(
+          "trace",
+          "01 · Fill fields",
+          title && Number.isFinite(seats) ? title + " · " + seats : "Enter both values.",
+          false,
+        );
+        line(
+          "trace",
+          "02 · Submit",
+          submitted ? "Local submit event received." : "Waiting for a click.",
+          submitted,
+        );
+        line(
+          "trace",
+          "03 · Check visible text",
+          submitted
+            ? passed
+              ? "Confirmation matches."
+              : "The form returned a validation message."
+            : "No confirmation yet.",
+          passed,
+        );
+        show(
+          "expected",
+          title && Number.isFinite(seats) ? "Expected · " + expected : "Waiting for both fields.",
+        );
+        show(
+          "result",
+          !submitted
+            ? "Ready to try the local form."
+            : passed
+              ? "Check passed · " + observed
+              : "Check failed · " + observed,
+        );
+      }
+      get("form").onsubmit = (event) => {
+        event.preventDefault();
+        show("receipt", reserve(get("title").value, get("seats").valueAsNumber));
+        draw(true);
+      };
+      get("form").oninput = () => {
+        show("receipt", "Waiting for the form.");
+        draw();
+      };
+      function run(seats) {
+        get("title").value = "Paper lanterns";
+        get("seats").value = seats;
+        get("submit").click();
+      }
+      get("sample").onclick = () => run(3);
+      get("overflow").onclick = () => run(9);
+      get("clear").onclick = () => {
+        get("title").value = "";
+        get("seats").value = "";
+        show("receipt", "Waiting for the form.");
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
